@@ -20,21 +20,23 @@ function App() {
       setShowChat(true)
     notification.play();
     }
-  }     
-  
-  
+  }   
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      joinChat();
+    }
+  };  
   return (
-    <div className='inputfield'>
+  <div className='inputfield'>
       {!showChat &&(
-        <div className='joinChat'>
-
-
+     <div className='joinChat'>
  <h1>Join Chat</h1>
      <input className='input' type="text" placeholder='Enter Name' onChange={(e)=>{setUserName(e.target.value)} }/>
 
-     <input className='inputid'  type="text" placeholder=' Enter Room ID'  onChange={(e)=>{setRoom(e.target.value)} }/> 
-
-
+     <input className='inputid'  type="text" placeholder=' Enter Room ID'  
+     onChange={(e)=>{ setRoom(e.target.value) }}
+            onKeyPress={handleKeyPress} 
+            />
      <button onClick={joinChat}>Join</button>
      </div>
      
@@ -42,9 +44,7 @@ function App() {
 
 {showChat &&
 (
-
-     
-         <Chat socket={socket} username={userName} room={room} />
+   <Chat socket={socket} username={userName} room={room} />
 )
 }
     </div>
