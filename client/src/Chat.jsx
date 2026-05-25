@@ -37,7 +37,7 @@ function Chat({ socket, username, room }) {
     };
   }, [socket]);
 
-  // Auto focus on input
+  // input
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.focus();
